@@ -1,0 +1,30 @@
+name: AIDLC Gates
+
+# Enforces spec SEC-001: builds + runs all quality gates, and fails if any
+# @PreAuthorize-guarded controller lacks a wrong-role -> 403 test.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Authorization-coverage gate (SEC-001)
+        run: bash ci/check-authz-coverage.sh
+
+      - name: Build + quality gates (tests, JaCoCo, Checkstyle, SpotBugs)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./mvnw -B verify
