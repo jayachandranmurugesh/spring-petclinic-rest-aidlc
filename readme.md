@@ -1,3 +1,25 @@
+<!-- ===================== AIDLC EXERCISE — START HERE ===================== -->
+> ## 🧭 AIDLC Self-Proof Exercise — reviewer guide
+>
+> This is a fork of [`spring-petclinic/spring-petclinic-rest`](https://github.com/spring-petclinic/spring-petclinic-rest)
+> used to demonstrate using Claude Code to **understand → improve → test → secure → release** a real codebase.
+> `main` is the pristine upstream baseline; **all of the work is in the pull request** so the diff is exactly the change.
+>
+> **Start here:**
+> - 🔧 **The work (PR #1):** https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/pull/1 — *all CI green (build · AIDLC Gates · newman)*
+> - 📄 **Assessment write-up:** [`AIDLC_ASSESSMENT.md`](../../blob/fix/access-denied-returns-403/AIDLC_ASSESSMENT.md)
+> - 📐 **Spec (SEC-001):** [`specs/access-denied-403.md`](../../blob/fix/access-denied-returns-403/specs/access-denied-403.md)
+> - 🗺️ **AIDLC artifacts map:** [`docs/AIDLC-ARTIFACTS.md`](../../blob/fix/access-denied-returns-403/docs/AIDLC-ARTIFACTS.md)
+> - 🔒 **Security scan + triage:** [`docs/security-scan.md`](../../blob/fix/access-denied-returns-403/docs/security-scan.md)
+> - 🚦 **Enforced gate:** [`.github/workflows/aidlc-gates.yml`](../../blob/fix/access-denied-returns-403/.github/workflows/aidlc-gates.yml) + [`ci/check-authz-coverage.sh`](../../blob/fix/access-denied-returns-403/ci/check-authz-coverage.sh)
+>
+> **What the change does (one line):** authorization denials now return **403** (not 500), with negative-authorization
+> tests added for **all 9** `@PreAuthorize`-guarded controllers and a CI gate that fails if a guarded controller ships
+> without one. Verified: `./mvnw verify` → **249 tests, 0 failures**, JaCoCo 85.9% instruction.
+>
+> The original project README follows below.
+<!-- ====================== AIDLC EXERCISE — END ====================== -->
+
 # REST version of Spring PetClinic Sample Application (spring-framework-petclinic extension)
 
 [![Java Build Status](https://github.com/spring-petclinic/spring-petclinic-rest/actions/workflows/maven-build-master.yml/badge.svg)](https://github.com/spring-petclinic/spring-petclinic-rest/actions/workflows/maven-build-master.yml)
