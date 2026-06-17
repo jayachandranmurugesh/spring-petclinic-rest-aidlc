@@ -7,11 +7,11 @@
 >
 > **Start here:**
 > - 🔧 **The work (PR #1):** https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/pull/1 — *all CI green (build · AIDLC Gates · newman)*
-> - 📄 **Assessment write-up:** [`AIDLC_ASSESSMENT.md`](../../blob/fix/access-denied-returns-403/AIDLC_ASSESSMENT.md)
-> - 📐 **Spec (SEC-001):** [`specs/access-denied-403.md`](../../blob/fix/access-denied-returns-403/specs/access-denied-403.md)
-> - 🗺️ **AIDLC artifacts map:** [`docs/AIDLC-ARTIFACTS.md`](../../blob/fix/access-denied-returns-403/docs/AIDLC-ARTIFACTS.md)
-> - 🔒 **Security scan + triage:** [`docs/security-scan.md`](../../blob/fix/access-denied-returns-403/docs/security-scan.md)
-> - 🚦 **Enforced gate:** [`.github/workflows/aidlc-gates.yml`](../../blob/fix/access-denied-returns-403/.github/workflows/aidlc-gates.yml) + [`ci/check-authz-coverage.sh`](../../blob/fix/access-denied-returns-403/ci/check-authz-coverage.sh)
+> - 📄 **Assessment write-up:** [AIDLC_ASSESSMENT.md](https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/blob/fix/access-denied-returns-403/AIDLC_ASSESSMENT.md)
+> - 📐 **Spec (SEC-001):** [specs/access-denied-403.md](https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/blob/fix/access-denied-returns-403/specs/access-denied-403.md)
+> - 🗺️ **AIDLC artifacts map:** [docs/AIDLC-ARTIFACTS.md](https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/blob/fix/access-denied-returns-403/docs/AIDLC-ARTIFACTS.md)
+> - 🔒 **Security scan + triage:** [docs/security-scan.md](https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/blob/fix/access-denied-returns-403/docs/security-scan.md)
+> - 🚦 **Enforced gate:** [.github/workflows/aidlc-gates.yml](https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/blob/fix/access-denied-returns-403/.github/workflows/aidlc-gates.yml) + [ci/check-authz-coverage.sh](https://github.com/jayachandranmurugesh/spring-petclinic-rest-aidlc/blob/fix/access-denied-returns-403/ci/check-authz-coverage.sh)
 >
 > **What the change does (one line):** authorization denials now return **403** (not 500), with negative-authorization
 > tests added for **all 9** `@PreAuthorize`-guarded controllers and a CI gate that fails if a guarded controller ships
