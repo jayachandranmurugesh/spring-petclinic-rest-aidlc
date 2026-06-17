@@ -75,4 +75,20 @@ class UserRestControllerV1Tests {
             .content(newVetAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(status().isBadRequest());
     }
+
+    @Test
+    @WithMockUser(roles = "OWNER_ADMIN") // creating users requires ADMIN
+    void testCreateUserWithWrongRoleIsForbidden() throws Exception {
+        // Body is valid so binding succeeds; method security must then deny with 403, not 500.
+        User user = new User();
+        user.setUsername("someuser");
+        user.setPassword("password");
+        user.setEnabled(true);
+        user.addRole("OWNER_ADMIN");
+        ObjectMapper mapper = new ObjectMapper();
+        String newUserAsJSON = mapper.writeValueAsString(userMapper.toUserDto(user));
+        this.mockMvc.perform(post("/api/users")
+            .content(newUserAsJSON).accept(MediaType.APPLICATION_JSON_VALUE).contentType(MediaType.APPLICATION_JSON_VALUE))
+            .andExpect(status().isForbidden());
+    }
 }
