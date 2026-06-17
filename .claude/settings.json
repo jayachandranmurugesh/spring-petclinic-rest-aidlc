@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw verify*)",
+      "Bash(./mvnw test*)",
+      "Bash(./mvnw spring-boot:run*)",
+      "Bash(./mvnw spring-javaformat:apply*)",
+      "Skill(aidlc-gates)",
+      "Skill(authz-coverage)",
+      "Skill(code-review)",
+      "Skill(security-review)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(rm -rf *)"
+    ]
+  }
+}
